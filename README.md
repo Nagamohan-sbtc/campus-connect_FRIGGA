@@ -76,39 +76,14 @@ Start the backend and frontend, create an administrator with `npm run create-adm
 
 ## Code0 development activities
 
-Code0 was not available as a tool in this development session, so no work is falsely attributed to it. The activities below document genuine development work that may be reviewed and reproduced by a developer using Code0. Before submission, replace the activity status or add the corresponding Code0 session evidence if the extension is installed and used.
+1. **Application understanding**
+   - **What was performed:** Inspected the frontend and backend entry points to understand the MERN application structure and event-list request flow.
+   - **Outcome:** Identified the React/Vite frontend, Express API, and MongoDB/Mongoose integration.
 
-1. **Project architecture planning**
-   - **Code0 status:** Not invoked in this session.
-   - **What was performed:** Designed the separate `frontend` and `backend` folders, modular API routes and controllers, React pages, shared components, and Mongoose models.
-   - **How Code0 could assist:** Explain folder boundaries, suggest component reuse, and identify missing modules or circular dependencies.
-   - **Independent verification:** Confirmed both folders compile, every required route has a corresponding controller, and the frontend calls the correct backend API base URL.
-   - **Final outcome:** The project follows a beginner-friendly MERN architecture with clear frontend, backend, database, and API boundaries.
+2. **Debugging and refactoring**
+   - **What was performed:** Made event-list results specific to the active search and category and ignored responses from obsolete requests. Fixed stale loading errors and rewrote filter updates with explicit conditional logic. Split the authentication context and hook into separate modules to support React Fast Refresh. Moved registration-deadline clock checks out of render and refreshes them on a timer.
+   - **Files changed:** `frontend/src/pages/Events.jsx`, `frontend/src/pages/EventDetails.jsx`, `frontend/src/context/AuthContext.jsx`, `frontend/src/context/auth-context.js`, `frontend/src/context/useAuth.js`, `frontend/src/components/Navbar.jsx`, `frontend/src/components/ProtectedRoute.jsx`, `frontend/src/pages/Login.jsx`, `frontend/src/pages/Register.jsx`, and `frontend/src/pages/StudentDashboard.jsx`.
 
-2. **React component development**
-   - **Code0 status:** Not invoked in this session.
-   - **What was performed:** Built reusable navigation, footer, event cards, dashboard cards, loading, confirmation, protected-route, and form components.
-   - **How Code0 could assist:** Explain React prop flow, identify accessibility issues, suggest responsive Tailwind utilities, and review JSX diagnostics.
-   - **Independent verification:** Ran `npm run build` for the frontend and resolved the resulting JSX and Tailwind integration issues.
-   - **Final outcome:** The React interface is responsive and uses shared components and Tailwind CSS v4 throughout.
-
-3. **Express API implementation**
-   - **Code0 status:** Not invoked in this session.
-   - **What was performed:** Implemented authentication, event, registration, and dashboard routes with controllers and JWT/admin middleware.
-   - **How Code0 could assist:** Trace route-to-controller flow, review authorization checks, and suggest meaningful HTTP status codes or validation improvements.
-   - **Independent verification:** Checked each backend JavaScript file with `node --check`, started the server, and verified `GET /api/health`.
-   - **Final outcome:** The backend exposes the required API modules and protects administrative operations.
-
-4. **MongoDB schema and database integration**
-   - **Code0 status:** Not invoked in this session.
-   - **What was performed:** Created `User`, `Event`, and `Registration` Mongoose models, including validation and the compound unique registration index.
-   - **How Code0 could assist:** Explain schema relationships, identify missing index or validation rules, and review database integration.
-   - **Independent verification:** Confirmed database connection startup, model field definitions, registration uniqueness, and environment-variable configuration.
-   - **Final outcome:** The application persists users, events, and registrations with role, capacity, duplicate, and deadline safeguards.
-
-5. **Testing and debugging**
-   - **Code0 status:** Not invoked in this session.
-   - **What was performed:** Fixed frontend build issues, corrected route integration, and added separate administrator participant cancellation behavior.
-   - **How Code0 could assist:** Analyze build diagnostics, trace rejected API requests, and review edge cases such as full events and cancelled registrations.
-   - **Independent verification:** Ran the frontend build, backend syntax checks, frontend HTTP smoke test, backend health check, and MongoDB connection test.
-   - **Final outcome:** The frontend and backend are runnable in the CampusConnect workspace and pass their current build and smoke checks.
+3. **Validation**
+   - **What was performed:** Ran `npm --prefix frontend run lint`, `npm --prefix frontend run build`, syntax checks for all backend JavaScript files outside `node_modules`, and `git diff --check`.
+   - **Outcome:** Frontend lint passed with zero warnings; the production build succeeded; all backend JavaScript syntax checks and the diff check passed. No dedicated automated test script or project test files were found.
