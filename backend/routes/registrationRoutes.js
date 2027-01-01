@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const protect = require('../middleware/authMiddleware');
+const adminOnly = require('../middleware/adminMiddleware');
+const c = require('../controllers/registrationController');
+router.post('/:eventId', protect, c.registerForEvent);
+router.get('/my', protect, c.myRegistrations);
+router.get('/event/:eventId', protect, adminOnly, c.eventParticipants);
+router.delete('/event/:eventId/student/:studentId', protect, adminOnly, c.cancelParticipantRegistration);
+router.delete('/:eventId', protect, c.cancelRegistration);
+module.exports = router;
