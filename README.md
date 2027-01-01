@@ -1,5 +1,7 @@
 # CampusConnect - College Event Registration System
 
+Published in the `campus-connect_FRIGGA` repository.
+
 CampusConnect is a full-stack MERN application for discovering college events, registering as a student, and managing events and participants as an administrator.
 
 ## Features
